@@ -1,0 +1,26 @@
+:root {
+  --paper: #EEF0EC;
+  --panel: #FFFFFF;
+  --ink: #14213D;
+  --line-what: #0057B8;
+  --line-how: #C8102E;
+  --line-why: #F2A900;
+  --line-stop: #007A4D;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Arial, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--line-what);
+  outline-offset: 4px;
+}

@@ -1,0 +1,37 @@
+.header {
+  background: var(--panel);
+  border-bottom: 2px solid var(--ink);
+}
+
+.nav, .main {
+  width: min(1160px, 90%);
+  margin: auto;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.brand::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border: 6px solid var(--line-what);
+  border-radius: 50%;
+}
+
+.main {
+  padding-block: 24px;
+}

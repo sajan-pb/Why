@@ -1,0 +1,7 @@
+.env*
+AGENTS.md
+PROJECT.md
+PROMPTS.md
+PROGRESS.md
+
+seed/sources/
