@@ -1,0 +1,52 @@
+.diagram { margin: auto var(--md); }
+.wide, .phone { height: var(--preview); position: relative; }
+.phone { display: none; }
+.diagram > div > svg { width: 100%; height: 100%; fill: none; stroke: var(--attack); stroke-width: var(--line-width); }
+.diagram path[data-defense=true] { stroke: var(--safe); }
+.diagram path[data-ai=true] { stroke-dasharray: var(--dash); }
+.diagram > div > svg { animation: reveal var(--draw) ease-out; }
+@keyframes reveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+.point {
+  position: absolute;
+  width: calc(100% / var(--steps));
+  transform: translate(-50%, -50%);
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  color: var(--attack);
+  line-height: var(--compact);
+  font-size: var(--small);
+  font-weight: 550;
+}
+.point::before {
+  box-sizing: border-box;
+  content: "";
+  display: block;
+  width: var(--dot);
+  height: var(--dot);
+  background: var(--panel);
+  border-radius: var(--circle);
+  border: var(--line-width) solid currentColor;
+}
+.point span { position: absolute; bottom: calc(100% + var(--md)); color: var(--ink); text-wrap: balance; }
+.point[data-defense=true] { color: var(--safe); }
+.point[data-defense=true]::before { display: none; }
+.point svg { --icon: var(--pad); background: var(--panel); }
+.point[data-defense=true] span { top: calc(100% + var(--xs)); bottom: auto; color: var(--safe); }
+.accessible { width: var(--hair); height: var(--hair); position: absolute; overflow: hidden; clip-path: inset(50%); }
+@media (width < 760px) {
+  .wide { display: none; }
+  .phone { display: block; height: calc(var(--steps) * var(--preview-step)); }
+  .point { width: var(--dot); }
+  .phone .point[data-defense=true] svg { --icon: var(--dot); }
+  .point span, .point[data-defense=true] span {
+    top: auto;
+    bottom: auto;
+    left: calc(100% + var(--md));
+    text-align: left;
+    width: var(--attack-caption);
+    background: var(--panel);
+    align-self: center;
+  }
+  .point[data-defense=true] span { width: var(--defense-caption); }
+}

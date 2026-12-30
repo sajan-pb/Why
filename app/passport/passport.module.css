@@ -1,0 +1,25 @@
+.passport { margin-block: var(--section); }
+.count, .passport section, .passport a, .passport h2 { display: flex; align-items: center; gap: var(--md); }
+.count, .passport section { justify-content: space-between; padding-block: var(--pad); }
+.count progress { height: var(--sm); accent-color: var(--safe); border: none; background: var(--rule); }
+.count progress::-webkit-progress-bar { background: var(--rule); }
+.count progress::-webkit-progress-value { background: var(--safe); }
+.passport p { color: var(--muted); }
+.passport section { border-top: var(--border); }
+.passport section p { margin-top: var(--sm); }
+.passport ul { padding: 0; list-style: none; }
+.passport h2 svg { color: var(--safe); }
+.empty {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: var(--lg);
+  padding: var(--section) var(--pad);
+  background: var(--panel);
+  border: var(--border);
+  border-radius: var(--corner);
+}
+.empty > svg { --icon: var(--section); }
+@media (width < 760px) {
+  .count, .passport section { flex-direction: column; align-items: start; }
+}

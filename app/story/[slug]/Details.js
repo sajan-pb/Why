@@ -1,3 +1,4 @@
+import Icon from "../../Icon";
 import Question from "./Question";
 import { Defense } from "./Play";
 import { useEffect, useRef } from "react";
@@ -59,12 +60,17 @@ export default function Details({ item, story, concepts, phone, close }) {
 
   const body = item ? (
     <>
-      <button type="button" onClick={close}>Close</button>
-      {item.column
-        ? <StationDetails key={item.id} node={item} concept={concepts.find(c => c.slug === item.conceptSlug)} />
-        : <LineDetails edge={item} story={story} />}
+      <div className={styles.panelhead}>
+        <span className="tag">{item.column ? "Station" : "Connection"}</span>
+        <button type="button" onClick={close} aria-label="Close details"><Icon name="close"/></button>
+      </div>
+      <div key={item.id} className={styles.content}>
+        {item.column
+          ? <StationDetails node={item} concept={concepts.find(c => c.slug === item.conceptSlug)} />
+          : <LineDetails edge={item} story={story} />}
+      </div>
     </>
-  ) : <p>Select a station or line to see its details.</p>;
+  ) : <div className={styles.idle}><Icon name="pointer"/><h2>Map details</h2><p>Select a station to explore a concept or a line to check its evidence.</p></div>;
 
   if (phone) return item && (
     <dialog ref={dialog} aria-label="Map details" onCancel={close} className={styles.panel}>

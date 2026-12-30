@@ -1,23 +1,30 @@
 # Why Connected
 
-Phase 1 provides a Next.js App Router skeleton, Overpass, the station signage palette and a MongoDB readiness check. The pages contain headings only. The public admin placeholder exposes no data or actions.
+**Read a hack. See how it happened. Break it yourself.**
 
-## Local setup
+[Open the live site](https://why-connected.vercel.app) or [start with the Binance map](https://why-connected.vercel.app/story/binance-2026).
 
-1. Use Node.js 22 and run `npm ci`.
-2. In MongoDB Atlas, create a free cluster and a database user with read/write access to `why_connected`. Add your development IP to the network access list.
-3. Choose Connect → Drivers → Node.js. Copy the URI, URL-encode any special characters in the credentials and put `/why_connected` before the query string.
-4. If needed, run `cp -n .env.example .env.local`. Set `MONGODB_URI` in `.env.local`. Keep secrets out of source control and client code. The remaining variables are unused in Phase 1.
-5. Run `npm run dev` or run `npm run build` followed by `npm start` for production checks. Restart after changing the environment.
+Why Connected turns security and crypto incidents into interactive learning maps. Explore the steps behind an incident and try defenses to see how they change the outcome in the model.
 
-## Checks
+## How to play
 
-Open http://localhost:3000 and check `/`, `/story/test`, `/passport` and `/admin`. Each should return HTTP 200 with its page heading. The story slug is a route test only.
+1. **Replay the attack.** Choose a story and open its map. Use Next and Back to follow the steps. Select a station for its role and definition, or select a line to examine the connection. Solid lines have source quotes. Dashed lines show AI guesses. A quote alone does not establish causation.
+2. **Break the chain.** Switch on a defense. Watch the affected stations turn grey and read the list of stopped steps. These effects are inferred.
+3. **Learn a concept.** Answer the station quiz correctly to fill its ring. [Passport](https://why-connected.vercel.app/passport) lists learned concepts and their stories. Progress stays in this browser’s local storage.
 
-Run `curl -i http://localhost:3000/api/health`. A successful MongoDB ping returns HTTP 200 and `{"db":"ok"}`. HTTP 503 and `{"db":"unavailable"}` indicate missing configuration or a failed connection. Check the URI, credentials and Atlas network access.
+Use Tab to reach controls, Enter or Space to select and Escape to close details. On a phone, stations stack and details open in a bottom sheet. Motion follows the system’s reduced-motion preference.
 
-## Vercel
+## Stack
 
-1. Run `npx vercel login` and `npx vercel link`. Select the intended team and create or link the project at the repository root.
-2. In project settings add `MONGODB_URI` for Production. Configure Atlas network access for the deployment's outbound addresses.
-3. Run `npx vercel deploy --prod`. Repeat the page and health checks using the returned production origin. Redeploy after changing Vercel environment variables.
+Next.js App Router, React, JavaScript, CSS Modules and SVG. React Flow powers the maps. Doto, Geist and Space Mono load through next/font. Data lives in MongoDB Atlas with the official driver and Zod validation. Vitest runs the tests. Vercel hosts the app and runs daily news ingestion from Hacker News via Algolia and CISA KEV.
+
+## Local development
+
+Use Node.js 22. Run `npm ci`, then copy `.env.example` to `.env.local` if needed. Set `MONGODB_URI` to the Atlas connection string including the database name. Allow the development IP in Atlas. Keep secrets and pasted source files outside Git.
+
+- `npm run dev` starts [the local app](http://localhost:3000).
+- `npm test` runs the checks. Use `npm run build` and `npm start` for the production build.
+- `npm run seed` updates drafts from [local source files](seed/sources/README.md). Missing files are skipped.
+- `/api/health` checks MongoDB connectivity. `/api/news` returns the latest 15 headlines.
+
+For Vercel, configure Atlas network access and set `MONGODB_URI` and `CRON_SECRET` in Production. The daily job calls `/api/cron/ingest` with bearer authorization at 02:00 UTC. Deploy with `npx vercel deploy --prod`.

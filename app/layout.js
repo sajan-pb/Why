@@ -1,23 +1,19 @@
-import Link from "next/link";
-import { Overpass } from "next/font/google";
+import { Doto, Geist, Space_Mono } from "next/font/google";
 import "./globals.css";
-import styles from "./layout.module.css";
+import Header from "./Header";
 
-const overpass = Overpass({ subsets: ["latin"] });
+const doto = Doto({ subsets: ["latin"], axes: ["ROND"], variable: "--doto" });
+const geist = Geist({ subsets: ["latin"], variable: "--geist" });
+const mono = Space_Mono({ subsets: ["latin"], weight: "400", variable: "--mono" });
 
 export const metadata = { title: "Why Connected" };
 
 export default function Layout({ children }) {
   return (
-    <html lang="en">
-      <body className={overpass.className}>
-        <header className={styles.header}>
-          <nav className={styles.nav}>
-            <Link href="/" className={styles.brand}>Why Connected</Link>
-            <Link href="/passport">Passport</Link>
-          </nav>
-        </header>
-        <main className={styles.main}>{children}</main>
+    <html lang="en" className={`${doto.variable} ${geist.variable} ${mono.variable}`}>
+      <body>
+        <Header />
+        <main>{children}</main>
       </body>
     </html>
   );

@@ -1,26 +1,136 @@
 :root {
-  --paper: #EEF0EC;
+  --paper: #F5F5F3;
   --panel: #FFFFFF;
-  --ink: #14213D;
-  --line-what: #0057B8;
-  --line-how: #C8102E;
-  --line-why: #F2A900;
-  --line-stop: #007A4D;
+  --ink: #111111;
+  --muted: #5F5F5F;
+  --rule: #D9D9D5;
+  --attack: #C62828;
+  --safe: #1F7A4D;
+  --ai: #8A8A8A;
+  --hair: 1px;
+  --thin: 2px;
+  --ring: 3px;
+  --corner: 4px;
+  --circle: 50%;
+  --pill: 99px;
+  --xs: 4px;
+  --sm: 8px;
+  --md: 12px;
+  --lg: 16px;
+  --xl: 20px;
+  --pad: 24px;
+  --gap: 32px;
+  --space: 40px;
+  --section: 48px;
+  --large: 64px;
+  --page: 1224px;
+  --gutter: clamp(16px, 5vw, 72px);
+  --nav: 76px;
+  --control: 44px;
+  --tiny: 11px;
+  --label: 12px;
+  --small: 13px;
+  --body: 15px;
+  --regular: 16px;
+  --lead: 18px;
+  --heading: 22px;
+  --logo: 28px;
+  --phone-title: clamp(24px, 7.5vw, 32px);
+  --title: clamp(32px, 3.35vw, 46px);
+  --tight: 1.12;
+  --compact: 1.32;
+  --reading: 1.55;
+  --tracking: .06em;
+  --display-track: -.045em;
+  --measure: 76ch;
+  --logo-icon: 34px;
+  --icon: 20px;
+  --dot: 20px;
+  --line-width: 4px;
+  --dash: 7 8;
+  --preview: 228px;
+  --preview-row: 110px;
+  --attack-caption: min(32vw, var(--preview-row));
+  --defense-caption: min(21vw, var(--preview-row));
+  --preview-step: 68px;
+  --doto-weight: 850;
+  --doto-round: "ROND" 100;
+  --story-height: 100px;
+  --left-col: 34%;
+  --panel-width: 320px;
+  --sheet: 72dvh;
+  --sticky: 44dvh;
+  --switch: 38px;
+  --hover: 280ms;
+  --slide: 400ms;
+  --draw: 900ms;
+  --cascade: 350ms;
+  --border: var(--hair) solid var(--rule);
+  --focus: var(--ring) solid var(--ink);
 }
-
+* { box-sizing: border-box; }
 body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: Arial, sans-serif;
+  font: var(--regular)/var(--reading) var(--geist), Arial, sans-serif;
 }
-
-a {
-  color: inherit;
-  text-underline-offset: 4px;
+main, header nav {
+  width: min(var(--page), 100% - 2 * var(--gutter));
+  margin-inline: auto;
 }
-
-:focus-visible {
-  outline: 3px solid var(--line-what);
-  outline-offset: 4px;
+main { padding-bottom: var(--large); overflow-wrap: anywhere; }
+h1, h2, h3, p, ul, blockquote { margin: 0; }
+h1, .display {
+  font-family: var(--doto), monospace;
+  font-size: var(--title);
+  letter-spacing: var(--display-track);
+  font-weight: var(--doto-weight);
+  font-variation-settings: var(--doto-round);
+  line-height: var(--tight);
+}
+h2, h3, strong { font-weight: 600; }
+h2 { font-size: var(--heading); letter-spacing: -.03em; line-height: var(--compact); }
+h3 { font-size: var(--regular); }
+a, button { color: inherit; transition: color var(--hover), background-color var(--hover), border-color var(--hover); }
+a { text-underline-offset: var(--xs); }
+button { background: var(--panel); border: var(--border); padding: var(--sm) var(--lg); cursor: pointer; font: inherit; border-radius: var(--corner); }
+button:disabled { cursor: default; color: var(--muted); background: var(--paper); }
+:focus-visible { outline: var(--focus); outline-offset: var(--xs); }
+svg { flex-shrink: 0; }
+.tag, blockquote { font-family: var(--mono), monospace; }
+.tag { font-size: var(--label); letter-spacing: var(--tracking); text-transform: uppercase; color: var(--muted); }
+.action, .outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--md);
+  padding: var(--md) var(--xl);
+  min-height: var(--control);
+  text-decoration: none;
+  font-size: var(--body);
+  font-weight: 600;
+  border-radius: var(--corner);
+}
+.action { background: var(--attack); color: var(--panel); }
+.outline { border: var(--hair) solid var(--ink); }
+.action svg, .outline svg { transition: transform var(--hover); }
+.action:hover, .outline:hover { background: var(--ink); color: var(--panel); }
+.action:hover svg, .outline:hover svg { transform: translateX(var(--xs)); }
+.state, main > [role="alert"] {
+  display: flex;
+  align-items: center;
+  gap: var(--md);
+  padding: var(--pad);
+  color: var(--muted);
+  background: var(--panel);
+  border: var(--border);
+  border-radius: var(--corner);
+}
+.state[role="alert"], main > [role="alert"] { border-inline-start: var(--ring) solid var(--attack); }
+@media (width < 760px) {
+  :root { --nav: 62px; --gutter: 16px; --logo: 20px; --logo-icon: 26px; --section: 32px; --heading: 20px; --pad: 16px; --title: var(--phone-title); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }

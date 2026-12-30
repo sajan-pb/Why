@@ -70,3 +70,10 @@ Implemented and tested. No Phase 7 features.
 - Daily GET /api/cron/ingest at 02:00 UTC uses CRON_SECRET. Fixed HTTPS feeds use connection-time address checks, no redirects, size limits and timeouts. Article pages are never fetched by the app.
 - The newest 40 distinct URLs per source are considered per run. Exact URL deduplication excludes fragments. Filtering is keyword based and can miss relevant posts or include false positives.
 - Production build and 62 tests passed, including duplicate runs, independent failures, unauthorized requests and question constraints.
+
+## UI redesign — Phase 7 skipped
+
+- Replaced PROJECT.md section 7 and refreshed README. Applied the light palette and Doto, Geist and Space Mono through next/font. Design variables live in app/globals.css.
+- Updated Home, news, story maps, replay, defense switches, details, questions, Passport and feedback states. Station and Line have separate components and CSS modules. The guide can be dismissed on each visit.
+- Checked all four maps at 375px and desktop. Chrome showed no page overflow. Sampled rendered text contrast was at least 5.15:1. All 15 Binance map controls had visible keyboard focus. Reduced-motion mode suppressed animations.
+- All 62 tests and the production build passed. No changes to data, scoring, chain rules, saved progress or APIs. No dependencies added.

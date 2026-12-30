@@ -1,37 +1,34 @@
-.header {
-  background: var(--panel);
-  border-bottom: 2px solid var(--ink);
-}
-
-.nav, .main {
-  width: min(1160px, 90%);
-  margin: auto;
-}
-
-.nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 20px 0;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 20px;
-  font-weight: 800;
+.header { background: var(--panel); border-bottom: var(--border); }
+.header nav, .header a { display: flex; align-items: center; }
+.header nav { gap: var(--gap); }
+.header a {
+  min-height: var(--nav);
+  gap: var(--sm);
   text-decoration: none;
+  font-weight: 500;
+  font-size: var(--body);
+  position: relative;
 }
-
-.brand::before {
+.header a:hover { color: var(--attack); }
+.header a:focus-visible { outline-offset: calc(-1 * var(--xs)); }
+.header [aria-current]::after {
   content: "";
-  width: 12px;
-  height: 12px;
-  border: 6px solid var(--line-what);
-  border-radius: 50%;
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--ring);
+  background: currentColor;
 }
-
-.main {
-  padding-block: 24px;
+.header .logo {
+  margin-right: auto;
+  font: var(--doto-weight) var(--logo)/1 var(--doto), monospace;
+  letter-spacing: var(--display-track);
+  font-variation-settings: var(--doto-round);
+  white-space: nowrap;
 }
+.logo svg { width: var(--logo-icon); }
+@media (width < 760px) {
+  .header nav { gap: var(--md); }
+  .header a:not(.logo) { font-size: var(--small); }
+  .header a:not(.logo) svg { display: none; }
+}
+@media (width < 350px) { .logo svg { display: none; } }

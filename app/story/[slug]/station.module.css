@@ -1,0 +1,50 @@
+.station {
+  --tone: var(--attack);
+  --delay: calc(var(--order) * var(--cascade));
+  height: 100%;
+  border: var(--border);
+  border-radius: var(--corner);
+  display: grid;
+  text-align: center;
+  place-items: center;
+  align-content: center;
+  gap: var(--xs);
+  background: var(--panel);
+  font-size: var(--small);
+  line-height: var(--compact);
+  padding-inline: var(--xs);
+  transition: border-color var(--hover), background var(--cascade) var(--delay), color var(--cascade) var(--delay);
+}
+.station small, .station span { font-size: var(--tiny); }
+.station span:empty { display: none; }
+.station span { color: var(--safe); font-weight: 600; }
+.station[data-defense=true], .station[data-solid=true] { --tone: var(--safe); }
+.station[data-current=true] { border-color: var(--ink); }
+.station[data-current=true] small { color: var(--ink); font-weight: bold; }
+.station i {
+  position: relative;
+  width: var(--dot);
+  height: var(--dot);
+  border: var(--line-width) solid var(--tone);
+  border-radius: var(--circle);
+  transition: background-color var(--cascade) var(--delay), border-color var(--cascade) var(--delay);
+}
+.station[data-solid=true] i { background-color: var(--safe); }
+.station i::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--sm));
+  border-radius: inherit;
+  border: var(--thin) dotted var(--tone);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path var(--hover);
+}
+.station:hover i::after, :focus-visible > .station i::after { clip-path: inset(0); }
+.station:hover { border-color: var(--ink); }
+.station[data-stopped=true] {
+  --tone: var(--ai);
+  color: var(--muted);
+  background-color: var(--paper);
+}
+.station[data-stopped=true] span { color: var(--muted); }
+.station[data-stopped=true] i { background-color: var(--ai); }

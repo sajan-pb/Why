@@ -3,6 +3,7 @@
 import { createContext, useContext, useState } from "react";
 import { stoppedSteps } from "../../../lib/chain";
 import { useLearning } from "../../useLearning";
+import Icon from "../../Icon";
 import styles from "./map.module.css";
 
 export const PlayContext = createContext(null);
@@ -10,7 +11,7 @@ export const PlayContext = createContext(null);
 export function Defense({ node }) {
   const { enabled, toggle } = useContext(PlayContext);
   return (
-    <label>
+    <label className={styles.switch}>
       <input type="checkbox" checked={enabled.includes(node.id)} onChange={() => toggle(node.id)} />
       {node.label}
     </label>
@@ -34,22 +35,24 @@ export default function Play({ story, children }) {
     <PlayContext.Provider value={{ ...learning, current, enabled, stopped, toggle }}>
       <div className={styles.play}>
         <section>
-          <h2>Replay</h2>
-          <button disabled={!index} onClick={() => move(index - 1)}>Back</button>
-          <button disabled={index === steps.length - 1} onClick={() => move(index + 1)}>Next</button>
+          <h2><Icon name="replay"/>Replay</h2>
+          <div className={styles.controls}>
+            <button disabled={!index} onClick={() => move(index - 1)}><Icon name="back"/>Back</button>
+            <button disabled={index === steps.length - 1} onClick={() => move(index + 1)}>Next<Icon name="arrow"/></button>
+          </div>
           <div aria-live="polite">
-            <p>Step {index + 1} of {steps.length} · <strong>{current.label}</strong>
+            <p><span className="display">{String(index + 1).padStart(2,"0")}</span> <span className="tag">of {steps.length}</span> · <strong>{current.label}</strong>
               {stopped.has(current.id) && " · Stopped in this model"}</p>
             <p>{current.role}</p>
           </div>
         </section>
         <section>
-          <h2>Break the chain</h2>
-          {story.nodes.filter(n => n.column === "stop").map(n => <Defense key={n.id} node={n} />)}
+          <h2><Icon name="shield"/>Break the chain</h2>
+          <div className={styles.choices}>{story.nodes.filter(n => n.column === "stop").map(n => <Defense key={n.id} node={n} />)}</div>
           <p role="status">In this model, {names.length
             ? "these steps stop — " + names.join(", ") + "."
             : "all attack steps are active."}</p>
-          <small>Defense effects are inferred. Select a station to answer its question.</small>
+          <small>Defense effects are inferred.</small>
         </section>
       </div>
       {children}

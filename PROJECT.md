@@ -50,14 +50,28 @@ Validate every input and every AI response with zod.
 - Prove it: answer the concept question correctly and the node turns solid (hollow before). Stored in localStorage.
 - Passport: solid concepts and their stories.
 
-## 7. Design: station signage
-Light theme. The map is the one bold thing; everything else is quiet.
---paper #EEF0EC   --panel #FFFFFF   --ink #14213D
---line-what #0057B8   --line-how #C8102E   --line-why #F2A900   --line-stop #007A4D
-Font: Overpass (Google Fonts), fallback Arial, sans-serif.
-Nodes are stations: round marker with thick ring plus name. Lines are thick, rounded transit lines. AI guess lines are dashed; source lines solid.
-Square-ish corners (4px), no card shadows. Motion only after a user action; respect reduced motion.
-Keyboard: every station and line reachable, visible focus. Never rely on colour alone.
+## 7. Design
+
+Use a minimal, light interface with monochrome surfaces and meaningful colour. Keep design variables together in app/globals.css.
+
+| Token | Value |
+| --- | --- |
+| --paper | #F5F5F3 |
+| --panel | #FFFFFF |
+| --ink | #111111 |
+| --muted | #5F5F5F |
+| --rule | #D9D9D5 |
+| --attack | #C62828 |
+| --safe | #1F7A4D |
+| --ai | #8A8A8A |
+
+- Red identifies attack paths and the main action. Green identifies defenses and learned concepts. Pair colour with a shape or text. Use 1px rules and 4px corners. No gradients, glass, glow or card shadows.
+- Load fonts through next/font. Doto is reserved for the logo, page titles and step numbers. Use Geist for reading and Space Mono for quotes and tags.
+- Home opens with “Read a hack. See how it happened. Break it yourself.” and one “Break the Binance hack” action. Include the header, story list, connected map preview and news list.
+- The map has a dismissible three-step How to play guide, replay bar, defense switches, side panel and quiz. Keep Station and Line in separate components. Also style Passport and loading, empty and error states.
+- Use hollow ring stations until learned, solid green when learned and grey with “Stopped” when blocked. Draw solid lines for source quotes and dashed lines for AI guesses.
+- Use 280ms hover transitions and draw a dotted ring on station hover. Slide panels in over 400ms. Draw map lines over 900ms. Grey out stopped steps in sequence, 350ms per step. Respect prefers-reduced-motion.
+- Check 375px and desktop, visible keyboard focus and AA text contrast.
 
 ## 8. Security
 - Cron and admin routes reject missing or wrong secrets.
