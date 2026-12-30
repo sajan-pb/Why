@@ -1,0 +1,65 @@
+.home {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 24px;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+
+.home h1, .preview h2 {
+  margin: 0 0 16px;
+  font-size: 24px;
+}
+
+.story {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 12px;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+
+.story small {
+  display: block;
+  margin-top: 4px;
+}
+
+.story[aria-pressed="true"] {
+  border-left: 6px solid var(--line-what);
+  padding-left: 7px;
+}
+
+.preview {
+  background: var(--panel);
+  padding: 20px;
+  border-radius: 4px;
+  align-self: start;
+}
+
+.map {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.map > div {
+  border-top: 4px solid var(--line);
+  padding-top: 8px;
+}
+
+.map p {
+  margin: 4px 0;
+}
+
+@media (width < 760px) {
+  .home, .map {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}
