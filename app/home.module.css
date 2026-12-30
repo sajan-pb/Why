@@ -63,3 +63,14 @@
     gap: 12px;
   }
 }
+
+.news {
+  margin-top: 32px;
+  padding-top: 8px;
+  border-top: 2px solid var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.news ul { padding: 0; list-style: none; }
+.news li { padding: 10px 0; line-height: 1.5; }
+.news small { display: block; margin-top: 4px; }

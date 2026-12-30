@@ -37,6 +37,29 @@ function useRead(path) {
 const date = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeZone: "UTC" });
 
 export default function Home() {
+  return <><Stories /><News /></>;
+}
+
+function News() {
+  const [items, pending] = useRead("/api/news");
+  return (
+    <section className={styles.news} aria-labelledby="latest-news">
+      <h2 id="latest-news">Latest news</h2>
+      {!items ? pending : !items.length ? <p>No news yet.</p> : (
+        <ul>
+          {items.map(item => (
+            <li key={item.url}>
+              <a href={item.url}>{item.title}</a>
+              <small>{item.sourceName}{item.kind === "hn" && " via Hacker News"} · {date.format(new Date(item.publishedAt))}</small>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
+
+function Stories() {
   const [stories, pending] = useRead("/api/stories");
   const [selected, select] = useState(null);
   if (!stories) return pending;

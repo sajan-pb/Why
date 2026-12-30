@@ -60,3 +60,13 @@ Implemented and checked. All four drafts reseeded. No Phase 6 work.
 - Chain tests were written before implementation. All 43 tests and the production build passed. Both Ronin defenses interrupt the loss. Removing delegation leaves control of four validators active.
 - Chrome verified Next and Back, both defense summaries, a wrong answer followed by a correct one, solid stations after reload, Passport links and a second quiz at 375px.
 - Progress covers 29 concept questions and stays in the current browser. Replay and defense choices reset on reload. Defense effects remain inferred.
+
+## Phase 6 — Real news and quiz revision
+
+Implemented and tested. No Phase 7 features.
+
+- Replaced all 29 questions with short situations, three choices and one-line explanations. Updated only the matching concept questions in Atlas. Existing browser progress is retained.
+- Home loads the newest 15 links separately from story maps. HN uses Algolia title searches with a minimum of 20 points. KEV links target the original CISA catalog by CVE. Dates represent HN submission or KEV addition.
+- Daily GET /api/cron/ingest at 02:00 UTC uses CRON_SECRET. Fixed HTTPS feeds use connection-time address checks, no redirects, size limits and timeouts. Article pages are never fetched by the app.
+- The newest 40 distinct URLs per source are considered per run. Exact URL deduplication excludes fragments. Filtering is keyword based and can miss relevant posts or include false positives.
+- Production build and 62 tests passed, including duplicate runs, independent failures, unauthorized requests and question constraints.

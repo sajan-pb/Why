@@ -11,10 +11,10 @@ export function prepare(item, input = "") {
   if (sourceUrl && !body.trim()) throw new Error("Missing text for " + item.slug);
 
   const rows = [...item.attack, ...item.defenses];
-  const concepts = rows.map(([slug, name, , definition, whyItExists, realUse], i) => {
+  const concepts = rows.map(([slug, name, , definition, whyItExists, realUse]) => {
     return conceptSchema.parse({
       slug, name, definition, whyItExists, realUse, aliases: [], alternatives: [],
-      question: makeQuestion(slug, definition, i),
+      question: makeQuestion(slug),
     });
   });
 

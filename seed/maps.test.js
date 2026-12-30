@@ -93,7 +93,19 @@ test.each(cases)("$slug has a distinct question per concept and default any inpu
   expect(new Set(concepts.map(c => c.question.text)).size).toBe(concepts.length);
   for (const c of concepts) {
     expect(c.question.options).toContain(c.question.answer);
-    expect(c.question.explain).toBe(c.definition);
+    const { text, answer, options, explain } = c.question;
+    expect(options).toHaveLength(3);
+    expect(explain).not.toMatch(/\n/);
+    const words = value => value.toLowerCase().match(/[a-z0-9]+/g);
+    const excluded = new Set(words(text + " " + c.name));
+    expect(words(answer).filter(word => excluded.has(word)), c.slug).toEqual([]);
   }
   for (const n of story.nodes) expect(n.needs).toBe(n.id === "ronin-loss" ? "all" : "any");
+});
+
+test("answer positions and lengths vary across the 29 scenarios", () => {
+  const questions = cases.flatMap(item => fromFile(item, url + "\ntext").concepts.map(c => c.question));
+  expect(new Set(questions.map(q => q.text)).size).toBe(29);
+  expect(new Set(questions.map(q => q.options.indexOf(q.answer))).size).toBe(3);
+  expect(questions.some(q => q.options.some(option => option.length > q.answer.length))).toBe(true);
 });

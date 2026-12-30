@@ -21,6 +21,7 @@ export default function Question({ concept }) {
       <div role="status">
         {done ? <p><strong>Correct · Learned</strong> — {question.answer}</p>
           : wrong && <p>Try again. Check the definition below.</p>}
+        {(done || wrong) && <p>{question.explain}</p>}
         {done && unsaved && <p>Browser storage unavailable. Progress may be lost on reload.</p>}
       </div>
     </section>
