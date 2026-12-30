@@ -1,18 +1,24 @@
 "use client";
 
-import { memo, useCallback, useEffect, useRef, useState } from "react";
+import { memo, useContext, useCallback, useEffect, useRef, useState } from "react";
 import { ReactFlow, Handle, Position, BaseEdge } from "@xyflow/react";
 import "@xyflow/react/dist/base.css";
 import { layout, route } from "./geometry";
+import { PlayContext } from "./Play";
 import Details from "./Details";
 import styles from "./map.module.css";
 
 function Station({ data }) {
+  const { learned, enabled, current, stopped } = useContext(PlayContext);
+  const solid = learned?.has(data.conceptSlug);
+  const active = current.id === data.id;
+  const state = stopped.has(data.id) ? "Stopped" : enabled.includes(data.id) ? "On" : "";
   return (
-    <div className={styles.station} style={{ "--line": "var(--line-" + data.column + ")" }}>
+    <div data-solid={solid} data-current={active} className={styles.station} style={{ "--line": "var(--line-" + data.column + ")" }}>
       <Handle type="target" position={Position.Left} style={{ visibility: "hidden" }} />
-      <small>{data.column}</small>
+      <small>{data.column}{active && " · Now"}</small>
       <strong>{data.label}</strong>
+      <span>{[state, solid && "Learned"].filter(Boolean).join(" · ")}</span>
       <Handle type="source" position={Position.Right} style={{ visibility: "hidden" }} />
     </div>
   );

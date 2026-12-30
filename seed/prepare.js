@@ -1,3 +1,4 @@
+import { makeQuestion } from "./questions.js";
 import { z } from "zod";
 import { conceptSchema, storySchema } from "../lib/schemas.js";
 
@@ -10,22 +11,18 @@ export function prepare(item, input = "") {
   if (sourceUrl && !body.trim()) throw new Error("Missing text for " + item.slug);
 
   const rows = [...item.attack, ...item.defenses];
-  const concepts = rows.map(([slug, name, role, definition, whyItExists, realUse], i) => {
-    const other = rows[(i + 1) % rows.length][3];
+  const concepts = rows.map(([slug, name, , definition, whyItExists, realUse], i) => {
     return conceptSchema.parse({
       slug, name, definition, whyItExists, realUse, aliases: [], alternatives: [],
-      question: {
-        text: "Which description fits “" + name + "” in this story?",
-        options: i % 2 ? [other, definition] : [definition, other],
-        answer: definition, explain: role,
-      },
+      question: makeQuestion(slug, definition, i),
     });
   });
 
   // Attack order is independent of display columns. Defenses always come last.
   const nodes = rows.map(([id, label, role], i) => {
     const column = i >= item.attack.length ? "stop" : i < 2 ? "why" : i < 4 ? "how" : "what";
-    return { id, conceptSlug: id, column, label, role };
+    const needs = item.needsAll?.includes(id) ? "all" : "any";
+    return { id, conceptSlug: id, column, label, role, needs };
   });
   function edge(from, to, type, why, quote) {
     const evidence = quote && body.includes(quote)

@@ -89,3 +89,38 @@
     border-top: 2px solid var(--ink);
   }
 }
+
+.play {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-block: 20px;
+}
+.play section {
+  padding: 16px;
+  background: var(--panel);
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+.play h2 { margin: 0 0 10px; font-size: 20px; }
+.play label { display: block; padding: 6px 0; cursor: pointer; }
+.play input, .panel input { accent-color: var(--line-stop); margin-right: 8px; }
+.play button {
+  padding: 8px 18px;
+  margin-right: 8px;
+  border: 1px solid;
+  border-radius: 4px;
+  color: var(--ink);
+  background: var(--paper);
+  font: inherit;
+  cursor: pointer;
+}
+.play button:disabled { opacity: .55; cursor: default; }
+.question button { display: block; margin: 6px 0; width: 100%; text-align: left; }
+.station[data-solid="true"] small::before { background: var(--line); }
+.station[data-current="true"] { border: 3px solid var(--ink); }
+.station span { font-size: 13px; font-weight: bold; }
+.station:has(span:not(:empty)) strong { -webkit-line-clamp: 2; }
+@media (width < 760px) {
+  .play { grid-template-columns: minmax(0, 1fr); }
+}

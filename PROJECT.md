@@ -26,7 +26,7 @@ Phone (<760px): columns stack vertically, panel becomes a bottom sheet.
 ## 4. Data
 concepts: { slug, name, aliases[], definition, whyItExists, realUse, alternatives[] (only real ones), question: { text, options[], answer, explain } }
 stories: { slug, title, summary (own words), sourceUrl, sourceName, sourceText (server only, never sent to client), publishedAt, status: draft|verified|hidden, nodes[], edges[] }
-node: { id, conceptSlug, column: what|how|why|stop, label, role (its role in this story) }
+node: { id, conceptSlug, column: what|how|why|stop, needs: any|all (default any), label, role (its role in this story) }
 edge: { id, from, to, type: causes|uses|requires|blocks, why, evidence: { kind: source|ai, quote } }
 news: { url (unique), title, sourceName, publishedAt, kind: hn|kev, storySlug? }
 
@@ -45,8 +45,8 @@ PATCH /api/admin/stories/[slug]  { edit fields, status }
 Validate every input and every AI response with zod.
 
 ## 6. Play mode
-- Replay: step through attack nodes in order, with Next and Back.
-- Break the chain: toggle a defense node. Its `blocks` edge disables the target. Every step reachable only through a disabled step also turns off. Put this in a pure function with tests.
+- Replay: step through attack nodes in stored nodes array order, excluding stop nodes, with Next and Back.
+- Break the chain: toggle a defense node. Its `blocks` edge disables the target. An unblocked root stays on. For incoming attack links, needs=any (default) keeps a step on while any parent is on. A needs=all step turns off when any parent is off. Ronin Funds stolen needs all inputs. Show inferred effects as “In this model” with stopped steps named in text. Put this in a pure function with tests.
 - Prove it: answer the concept question correctly and the node turns solid (hollow before). Stored in localStorage.
 - Passport: solid concepts and their stories.
 
@@ -72,7 +72,7 @@ Done: build passes; health returns db ok; live on Vercel.
 
 ### Phase 2: Data and seed
 zod schemas, indexes, seed script, evidence check function with tests.
-Seed 3 stories: Bybit 2025 theft, Ronin bridge 2022, address poisoning 2024 (WBTC case). User pastes source text and links into /seed/sources; without them, every edge is `ai` and status is draft.
+Seed 4 stories: Binance 2026, Bybit 2025 theft, Ronin bridge 2022, address poisoning 2024 (WBTC case). User pastes source text and links into /seed/sources; without them, every edge is `ai` and status is draft.
 Done: seed is re-runnable without duplicates; tests pass.
 
 ### Phase 3: Read API and Home

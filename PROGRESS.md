@@ -51,3 +51,12 @@ Completed the four maps using only the supplied local files. Ronin now has its s
 - Missing or blank files skip writes. Each supplied file sets the URL from its first line. Draft updates check status at write time. Verified and hidden stories are protected.
 - 32 tests and production build passed. Two Atlas seed runs left exactly one draft per slug. Verified all linked concepts, source URLs and stored quotes against local inputs.
 - Stories remain drafts pending review. The older unreferenced concepts were retained.
+
+## Phase 5 — Play
+
+Implemented and checked. All four drafts reseeded. No Phase 6 work.
+
+- The two incoming Ronin loss links are AI guesses. Bybit uses the complete sentence connecting approval and transfer. The Ronin loss requires all parents. Other stations default to any.
+- Chain tests were written before implementation. All 43 tests and the production build passed. Both Ronin defenses interrupt the loss. Removing delegation leaves control of four validators active.
+- Chrome verified Next and Back, both defense summaries, a wrong answer followed by a correct one, solid stations after reload, Passport links and a second quiz at 375px.
+- Progress covers 29 concept questions and stays in the current browser. Replay and defense choices reset on reload. Defense effects remain inferred.

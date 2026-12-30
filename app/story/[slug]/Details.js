@@ -1,3 +1,5 @@
+import Question from "./Question";
+import { Defense } from "./Play";
 import { useEffect, useRef } from "react";
 import styles from "./map.module.css";
 
@@ -5,6 +7,8 @@ function StationDetails({ node, concept }) {
   return (
     <>
       <h2>{node.label}</h2>
+      {node.column === "stop" && <Defense node={node} />}
+      {concept && <Question key={concept.slug} concept={concept} />}
       <h3>Role in this story</h3>
       <p>{node.role}</p>
       {concept ? (
@@ -57,7 +61,7 @@ export default function Details({ item, story, concepts, phone, close }) {
     <>
       <button type="button" onClick={close}>Close</button>
       {item.column
-        ? <StationDetails node={item} concept={concepts.find(c => c.slug === item.conceptSlug)} />
+        ? <StationDetails key={item.id} node={item} concept={concepts.find(c => c.slug === item.conceptSlug)} />
         : <LineDetails edge={item} story={story} />}
     </>
   ) : <p>Select a station or line to see its details.</p>;

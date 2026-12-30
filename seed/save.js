@@ -12,8 +12,9 @@ export async function saveDraft(db, { concepts, story }) {
   if (existing && existing.status !== "draft") return "protected";
 
   for (const lesson of concepts) {
+    const { question, ...fields } = lesson;
     await db.collection("concepts").updateOne(
-      { slug: lesson.slug }, { $setOnInsert: lesson }, { upsert: true });
+      { slug: lesson.slug }, { $setOnInsert: fields, $set: { question } }, { upsert: true });
   }
   // A concurrent review must win even if it happens after the initial read.
   if (existing) {

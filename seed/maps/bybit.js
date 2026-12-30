@@ -23,7 +23,7 @@ export default {
     [0, 1, "gained access to a Safe developer’s computer to control the Safe UI"],
     [1, 2, "added the malicious JavaScript snipped to the frontend code, to make it appear that Bybit was signing a legitimate transaction"],
     [2, 3, "During what appeared to be a routine transfer from Bybit’s Ethereum cold wallet to a hot wallet, Bybit unknowingly signed the malicious transaction"],
-    [3, 4, "enabling the attackers to move approximately 401,000 ETH"],
+    [3, 4, "During what appeared to be a routine transfer from Bybit’s Ethereum cold wallet to a hot wallet, Bybit unknowingly signed the malicious transaction, enabling the attackers to move approximately 401,000 ETH — valued at nearly $1.5 billion at the time of the exploit — to addresses under their control."],
   ],
   defenses: [
     ["restrict-developer-access", "Restrict computer access", "Keeping intruders off the developer’s computer could remove their route to the interface.",

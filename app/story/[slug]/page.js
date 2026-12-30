@@ -1,3 +1,4 @@
+import Play from "./Play";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { read, visible } from "../../../lib/read";
@@ -24,7 +25,9 @@ export default async function Page({ params }) {
       <h1>{story.title}</h1>
       <strong>{story.status === "verified" ? "Verified" : "AI draft, not checked"}</strong>
       <p>{story.summary}</p>
-      <StoryMap story={story} concepts={await result.json()} />
+      <Play key={story.slug} story={story}>
+        <StoryMap story={story} concepts={await result.json()} />
+      </Play>
     </>
   );
 }

@@ -2,6 +2,7 @@ export default {
   slug: "ronin-2022", title: "Ronin bridge withdrawals in 2022",
   sourceName: "The Block", date: "2022-07-06",
   summary: "A fake job offer exposed Ronin’s systems. Attackers controlled four validators and obtained the fifth signature through an old permission.",
+  needsAll: ["ronin-loss"],
   attack: [
     ["fake-offer", "Fake job offer", "A Sky Mavis engineer received a PDF offer after several interviews.",
       "A job offer from a fictitious employer.", "Persuade an applicant to download a document.",
@@ -23,8 +24,8 @@ export default {
     [0, 1, "The fake “offer” was delivered in the form of a PDF document, which the engineer downloaded — allowing spyware to infiltrate Ronin’s systems"],
     [1, 2, "From there, hackers were able to attack and take over four out of nine validators"],
     [1, 3, "Once the attacker got access to Sky Mavis systems they were able to get the signature from the Axie DAO validator."],
-    [3, 4, "Funds can be moved out if five of the nine validators approve it."],
-    [2, 4, "four out of the nine validators — meaning they needed another in order to take control"],
+    [3, 4],
+    [2, 4],
   ],
   defenses: [
     ["skip-offer-download", "Skip the download", "Leaving the offer PDF undownloaded could interrupt the reported entry route.",

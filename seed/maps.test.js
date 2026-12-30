@@ -20,8 +20,12 @@ test.each(cases)("$slug has ordered attacks and two independent defenses", item 
     expect(attack.indexOf(edge.from)).toBeLessThan(attack.indexOf(edge.to));
     expect(depth.has(edge.from)).toBe(true);
     depth.set(edge.to, Math.max(depth.get(edge.to) ?? 0, depth.get(edge.from) + 1));
-    expect(edge.evidence.kind).toBe("source");
-    expect(input).toContain(edge.evidence.quote);
+    if (edge.to === "ronin-loss") {
+      expect(edge.evidence).toEqual({ kind: "ai", quote: "" });
+    } else {
+      expect(edge.evidence.kind).toBe("source");
+      expect(input).toContain(edge.evidence.quote);
+    }
   }
   expect(depth.size).toBe(attack.length);
   expect(depth.get(attack.at(-1))).toBeGreaterThanOrEqual(4);
@@ -73,4 +77,23 @@ test("new stories use insert-only writes keyed by slug", async () => {
   await saveDraft(db, entry);
   expect(db.stories.updateOne).toHaveBeenCalledWith(
     { slug: entry.story.slug }, { $setOnInsert: entry.story }, { upsert: true });
+});
+
+test("Bybit needs the full approval-to-transfer sentence", () => {
+  const item = cases.find(c => c.slug === "bybit-2025");
+  const sentence = item.links.at(-1)[2];
+  expect(sentence).toMatch(/^During what appeared .*signed the malicious transaction, enabling .*under their control\.$/);
+  const evidence = body => fromFile(item, url + "\n" + body).story.edges.find(e => e.to === "ether-loss").evidence;
+  expect(evidence(sentence)).toEqual({ kind: "source", quote: sentence });
+  expect(evidence(sentence.slice(1))).toEqual({ kind: "ai", quote: "" });
+});
+
+test.each(cases)("$slug has a distinct question per concept and default any inputs", item => {
+  const { concepts, story } = fromFile(item, url + "\ntext");
+  expect(new Set(concepts.map(c => c.question.text)).size).toBe(concepts.length);
+  for (const c of concepts) {
+    expect(c.question.options).toContain(c.question.answer);
+    expect(c.question.explain).toBe(c.definition);
+  }
+  for (const n of story.nodes) expect(n.needs).toBe(n.id === "ronin-loss" ? "all" : "any");
 });
