@@ -41,3 +41,13 @@ Status — Implemented and checked. No play features or seed edits.
 - Production build passed. All 29 tests passed, including station separation and link paths outside station boxes for 12 nodes across one to four columns.
 - Chrome checked all four Home links, Tab navigation, Enter, Space, Escape and all 28 station and link details on desktop. At 375px all four maps stacked without horizontal overflow. Station and line clicks opened the sheet.
 - Each draft supports a short overview with four stations and three links. Binance, Bybit and WBTC each have one source quote. TODO — Ronin has no source-backed links. All three links remain AI guesses. None of the current seed concepts lists alternatives.
+
+## Seed enrichment before Phase 5
+
+Completed the four maps using only the supplied local files. Ronin now has its source. No Phase 5 or UI work.
+
+- Binance has eight stations. Bybit, WBTC and Ronin each have seven. Attack nodes precede the two defenses. Ronin shows the two approval paths converging at the loss.
+- 18 source passages matched exactly. All eight preventive links are AI interpretations, including counterfactual uses of reported responses.
+- Missing or blank files skip writes. Each supplied file sets the URL from its first line. Draft updates check status at write time. Verified and hidden stories are protected.
+- 32 tests and production build passed. Two Atlas seed runs left exactly one draft per slug. Verified all linked concepts, source URLs and stored quotes against local inputs.
+- Stories remain drafts pending review. The older unreferenced concepts were retained.
