@@ -1,0 +1,91 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 28%);
+  gap: 20px;
+  align-items: start;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.frame, .panel {
+  background: var(--panel);
+  color: var(--ink);
+  border-radius: 4px;
+}
+
+.frame > p { margin: 16px; }
+.scroll { overflow-x: auto; }
+.frame :global(.react-flow__pane) { touch-action: pan-y pinch-zoom; }
+.frame [role="button"] { cursor: pointer; }
+.frame [role="button"]:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+.frame [role="button"]:focus:not(:focus-visible) { outline: 2px solid var(--line-what); outline-offset: 2px; }
+
+.station {
+  display: grid;
+  align-content: center;
+  height: 100%;
+  text-align: center;
+  padding: 6px;
+  box-sizing: border-box;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  line-height: 1.2;
+  background: var(--panel);
+}
+
+.station small { text-transform: uppercase; margin-bottom: 6px; }
+.station small::before {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 6px;
+  width: 10px;
+  height: 10px;
+  border: 5px solid var(--line);
+  border-radius: 50%;
+}
+
+.station strong {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.panel {
+  position: sticky;
+  top: 12px;
+  padding: 18px;
+  box-sizing: border-box;
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+}
+.panel h2 { font-size: 21px; }
+.panel h3 { font-size: 16px; margin-bottom: 0; }
+.panel p, .panel blockquote { margin: 4px 0 14px; }
+.panel button {
+  padding: 8px 14px;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid;
+  cursor: pointer;
+  font: inherit;
+}
+
+@media (width < 1080px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .panel { bottom: 0; max-height: 40dvh; z-index: 5; }
+}
+
+@media (width < 760px) {
+  .panel {
+    position: fixed;
+    inset: auto 0 0;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    max-height: 68dvh;
+    border: 0;
+    border-top: 2px solid var(--ink);
+  }
+}

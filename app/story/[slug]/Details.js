@@ -1,0 +1,71 @@
+import { useEffect, useRef } from "react";
+import styles from "./map.module.css";
+
+function StationDetails({ node, concept }) {
+  return (
+    <>
+      <h2>{node.label}</h2>
+      <h3>Role in this story</h3>
+      <p>{node.role}</p>
+      {concept ? (
+        <>
+          <h3>Definition</h3><p>{concept.definition}</p>
+          <h3>Why it exists</h3><p>{concept.whyItExists}</p>
+          <h3>Real use</h3><p>{concept.realUse}</p>
+          {concept.alternatives.length > 0 && (
+            <>
+              <h3>Alternatives</h3>
+              <ul>{concept.alternatives.map(value => <li key={value}>{value}</li>)}</ul>
+            </>
+          )}
+        </>
+      ) : <p>Concept details unavailable.</p>}
+    </>
+  );
+}
+
+function LineDetails({ edge, story }) {
+  const name = id => story.nodes.find(node => node.id === id).label;
+  const sourced = edge.evidence.kind === "source" && edge.evidence.quote && story.sourceUrl;
+  return (
+    <>
+      <h2>{name(edge.from)} → {name(edge.to)}</h2>
+      <p>Type · <strong>{edge.type}</strong></p>
+      <h3>Why linked</h3>
+      <p>{edge.why}</p>
+      {sourced ? (
+        <>
+          <h3>Source quote</h3>
+          <blockquote>{edge.evidence.quote}</blockquote>
+          <a href={story.sourceUrl}>Read the source at {story.sourceName}</a>
+        </>
+      ) : <strong>AI guess</strong>}
+    </>
+  );
+}
+
+export default function Details({ item, story, concepts, phone, close }) {
+  const dialog = useRef(null);
+  useEffect(() => {
+    const sheet = dialog.current;
+    if (!sheet) return;
+    sheet.showModal();
+    return () => sheet.close();
+  }, [phone, item]);
+
+  const body = item ? (
+    <>
+      <button type="button" onClick={close}>Close</button>
+      {item.column
+        ? <StationDetails node={item} concept={concepts.find(c => c.slug === item.conceptSlug)} />
+        : <LineDetails edge={item} story={story} />}
+    </>
+  ) : <p>Select a station or line to see its details.</p>;
+
+  if (phone) return item && (
+    <dialog ref={dialog} aria-label="Map details" onCancel={close} className={styles.panel}>
+      {body}
+    </dialog>
+  );
+  return <aside aria-live="polite" className={styles.panel}>{body}</aside>;
+}

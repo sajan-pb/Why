@@ -24,11 +24,20 @@ Status — Done. No UI changes.
 
 ## Phase 3 — Read API and Home
 
-Local checks passed. Production deployment pending.
+Done. Production access restored.
 
 - Added story list, story detail and concept lookup routes. MongoDB field projections and public schemas exclude sourceText. Hidden stories are excluded.
 - Home displays four drafts newest first by publication date. Selecting a story loads a plain four-column preview. Mobile stacks the list and preview.
 - npm test passed 21 tests including private field and value checks on success and error responses. npm run build passed.
 - Local production checks passed for all four story details, their concepts, list order, health, 400 and 404 responses. Chrome at 375px showed all previews without horizontal overflow. Empty and failure states passed with simulated responses.
-- Vercel CLI initially rejected the deployment with TEAM_ACCESS_REQUIRED for Git author sajan-pb. TODO — Confirm production after Git account access is resolved.
-- Ronin has no local source file. No seed changes or Phase 4 work.
+- Resolved — Vercel access restored. Confirmed the live story API serves all four drafts.
+- Ronin has no local source file.
+
+## Phase 4 — Map and panel
+
+Status — Implemented and checked. No play features or seed edits.
+
+- Home links to fixed React Flow maps. Stations and links open details in a panel or phone dialog. Colors use the project variables.
+- Production build passed. All 29 tests passed, including station separation and link paths outside station boxes for 12 nodes across one to four columns.
+- Chrome checked all four Home links, Tab navigation, Enter, Space, Escape and all 28 station and link details on desktop. At 375px all four maps stacked without horizontal overflow. Station and line clicks opened the sheet.
+- Each draft supports a short overview with four stations and three links. Binance, Bybit and WBTC each have one source quote. TODO — Ronin has no source-backed links. All three links remain AI guesses. None of the current seed concepts lists alternatives.

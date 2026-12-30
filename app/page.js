@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import styles from "./home.module.css";
 
@@ -67,10 +68,10 @@ function Preview({ slug }) {
   const labels = new Map(story.nodes.map(node => [node.id, node.label]));
   return (
     <>
-      <h2>{story.title}</h2>
+      <h2><Link href={`/story/${slug}`}>{story.title}</Link></h2>
       <p>{story.summary}</p>
       {story.sourceUrl && <a href={story.sourceUrl}>Read the source at {story.sourceName}</a>}
-      <h3>Map preview</h3>
+      <h3>Map preview · <Link href={`/story/${slug}`}>Open map</Link></h3>
       <div className={styles.map}>
         {["what", "how", "why", "stop"].map(column => (
           <div key={column} style={{ "--line": "var(--line-" + column + ")" }}>
