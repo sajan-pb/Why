@@ -29,10 +29,22 @@ export default function StoryMap({ story, concepts }) {
     return () => resize.disconnect();
   }, []);
 
-  function close() {
+  const close = useCallback(() => {
     setItem(null);
     trigger.current?.focus();
-  }
+  }, []);
+
+  useEffect(() => {
+    if (!item) return;
+    function dismiss(event) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        close();
+      }
+    }
+    document.addEventListener("keydown", dismiss, true);
+    return () => document.removeEventListener("keydown", dismiss, true);
+  }, [item, close]);
 
   const show = useCallback((event, value) => {
     trigger.current = event.currentTarget;
@@ -41,7 +53,7 @@ export default function StoryMap({ story, concepts }) {
   }, []);
 
   return (
-    <div className={styles.layout} onKeyDown={event => { if (event.key === "Escape") close(); }}>
+    <div className={styles.layout}>
       <div ref={frame} className={styles.frame}>
         <div className={styles.maphead}>
           <h2><Icon name="path"/>Attack map</h2>
@@ -71,20 +83,18 @@ const Canvas = memo(function Canvas({ story, width, phone, show }) {
     };
   }
 
-  const { boxes, height } = layout(story.nodes, width, phone);
-  const nodes = boxes.map(({ node, x, y, width, height }) => ({
-    id: node.id, type: "station", position: { x, y }, width, height, data: node,
-    ...controls(node, node.column + " · " + node.label),
+  const { boxes, height, width: mapWidth } = layout(story, width, phone);
+  const nodes = boxes.map(({ node, x, y, width, height, side, caption }) => ({
+    id: node.id, type: "station", position: { x, y }, width, height, data: { ...node, side, caption },
+    ...controls(node, (node.column === "stop" ? "Defense · " : "") + node.label),
   }));
-  let lane = 0;
   const edges = story.edges.map(edge => {
     const a = boxes.find(box => box.node.id === edge.from);
     const b = boxes.find(box => box.node.id === edge.to);
-    const points = route(a, b, phone);
-    const track = phone && points.length > 2 ? lane++ : null;
+    const points = route(a, b);
     return {
       id: edge.id, type: "line", source: edge.from, target: edge.to,
-      data: { points, track, column: a.node.column, to: edge.to, evidence: edge.evidence },
+      data: { points, column: a.node.column, to: edge.to, evidence: edge.evidence },
       ...controls(edge, [a.node.label, edge.type, b.node.label].join(" ")),
     };
   });
@@ -96,7 +106,7 @@ const Canvas = memo(function Canvas({ story, width, phone, show }) {
 
   return (
     <div className={styles.scroll}>
-      <div style={{ width, height }}>
+      <div style={{ width: mapWidth, height }}>
         <ReactFlow nodes={nodes} edges={edges} nodeTypes={nodeTypes} edgeTypes={edgeTypes}
           onNodeClick={open} onEdgeClick={open} nodesDraggable={false} nodesConnectable={false}
           elementsSelectable={false} deleteKeyCode={null} autoPanOnNodeFocus={false}

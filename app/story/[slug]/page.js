@@ -23,7 +23,7 @@ export default async function Page({ params }) {
   if (!result.ok) return <p role="alert">Concepts unavailable. Please reload to try again.</p>;
 
   return (
-    <>
+    <Play key={story.slug} story={story}>
       <div className={styles.title}>
         <div><Link href="/"><Icon name="back"/> All stories</Link>
           <span className="tag">{story.status === "verified" ? "Verified" : "AI draft, not checked"}</span>
@@ -32,9 +32,7 @@ export default async function Page({ params }) {
         <p>{story.summary}</p>
       </div>
       <HowTo />
-      <Play key={story.slug} story={story}>
-        <StoryMap story={story} concepts={await result.json()} />
-      </Play>
-    </>
+      <StoryMap story={story} concepts={await result.json()} />
+    </Play>
   );
 }

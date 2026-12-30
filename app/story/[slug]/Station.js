@@ -12,12 +12,13 @@ export default function Station({ data }) {
   return (
     <div data-solid={solid} data-current={active} data-stopped={off}
       data-defense={data.column === "stop"} className={styles.station}
-      style={{ "--order": off ? [...stopped].indexOf(data.id) : 0 }}>
+      style={{ "--caption": data.caption + "px", "--order": off ? [...stopped].indexOf(data.id) : 0 }}>
       <Handle type="target" position={Position.Left} style={{ visibility: "hidden" }} />
-      <small className="tag">{data.column}{active && " · Now"}</small>
       <i aria-hidden="true"/>
-      <strong>{data.label}</strong>
-      <span>{[state, solid && "Learned"].filter(Boolean).join(" · ")}</span>
+      <div data-side={data.side}>
+        <strong>{data.label}</strong>
+        <span>{[active && "Now", state, solid && "Learned"].filter(Boolean).join(" · ")}</span>
+      </div>
       <Handle type="source" position={Position.Right} style={{ visibility: "hidden" }} />
     </div>
   );

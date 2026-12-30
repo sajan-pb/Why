@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import Backdrop from "./Backdrop";
 import Diagram from "./Diagram";
 import Icon from "./Icon";
 import styles from "./home.module.css";
@@ -42,7 +43,7 @@ export default function Home() {
   return (
     <>
       <div className={styles.intro}>
-        <h1>Read a hack. <span>See how it happened.</span> <span>Break it yourself.</span></h1>
+        <h1 className="art"><Backdrop effect="ascii"/>Read a hack. <span>See how it happened.</span> <span>Break it yourself.</span></h1>
         <Link className="action" href="/story/binance-2026">Break the Binance hack <Icon name="arrow" /></Link>
       </div>
       <Stories />

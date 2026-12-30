@@ -28,3 +28,7 @@ Use Node.js 22. Run `npm ci`, then copy `.env.example` to `.env.local` if needed
 - `/api/health` checks MongoDB connectivity. `/api/news` returns the latest 15 headlines.
 
 For Vercel, configure Atlas network access and set `MONGODB_URI` and `CRON_SECRET` in Production. The daily job calls `/api/cron/ingest` with bearer authorization at 02:00 UTC. Deploy with `npx vercel deploy --prod`.
+
+## Design credits
+
+React Bits inspired the GradientASCII headline and ParticleRays Passport header. Both use original Canvas 2D drawing code and respect reduced motion. Magic UI’s Dock inspired the CSS replay and defense bar.

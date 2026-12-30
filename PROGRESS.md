@@ -77,3 +77,11 @@ Implemented and tested. No Phase 7 features.
 - Updated Home, news, story maps, replay, defense switches, details, questions, Passport and feedback states. Station and Line have separate components and CSS modules. The guide can be dismissed on each visit.
 - Checked all four maps at 375px and desktop. Chrome showed no page overflow. Sampled rendered text contrast was at least 5.15:1. All 15 Binance map controls had visible keyboard focus. Reduced-motion mode suppressed animations.
 - All 62 tests and the production build passed. No changes to data, scoring, chain rules, saved progress or APIs. No dependencies added.
+
+## Story map, dock and header effects — Done
+
+- All four maps follow attack order horizontally on desktop and vertically on phones. Defenses attach to the steps they block. Ronin branches and rejoins at Funds stolen.
+- The fixed story layout reserves space for replay and defense controls. Escape closes open details even when keyboard focus moves outside the map.
+- Added the Home ASCII headline and Passport rays using Canvas 2D with 864 particles. Both pause off screen and hide for reduced motion. Rays are hidden on phones. README credits React Bits and Magic UI.
+- All 59 tests and the production build passed. Replaced the old column tests with checks for path direction, clearance, branches and a 12-station chain. Checked all four maps at 375px and 1280px in Chrome with WebGL disabled.
+- No new dependencies or changes to incident data, evidence, quizzes or chain rules.

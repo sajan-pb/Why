@@ -9,7 +9,6 @@ const paths = {
   shield: "M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM8 12l3 3 5-6",
   check: "M4 12l5 5L20 6",
   path: "M2 6a3 3 0 1 0 6 0 3 3 0 1 0-6 0M8 6h9a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h9m0 0a3 3 0 1 0 6 0 3 3 0 1 0-6 0",
-  replay: "M4 9a9 9 0 1 1 0 6M4 3v6h6m0 0v6l5-3z",
   pointer: "M4 3l6 18 3-7 7-3zM13 14l7 7",
 };
 export default function Icon({ name }) {

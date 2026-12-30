@@ -50,6 +50,15 @@ function LineDetails({ edge, story }) {
 }
 
 export default function Details({ item, story, concepts, phone, close }) {
+  const aside = useRef(null);
+  useEffect(() => {
+    if (!item || !aside.current) return;
+    aside.current.scrollTop = 0;
+    if (matchMedia("(width < 1120px)").matches) {
+      aside.current.scrollIntoView({ block: "nearest" });
+    }
+  }, [item, phone]);
+
   const dialog = useRef(null);
   useEffect(() => {
     const sheet = dialog.current;
@@ -77,5 +86,5 @@ export default function Details({ item, story, concepts, phone, close }) {
       {body}
     </dialog>
   );
-  return <aside aria-live="polite" className={styles.panel}>{body}</aside>;
+  return <aside ref={aside} aria-live="polite" className={styles.panel}>{body}</aside>;
 }

@@ -23,3 +23,7 @@
 @media (width < 760px) {
   .count, .passport section { flex-direction: column; align-items: start; }
 }
+@media (width >= 760px) {
+  .passport header { padding-block: var(--xl); }
+  .count { flex-direction: column; align-items: start; }
+}
